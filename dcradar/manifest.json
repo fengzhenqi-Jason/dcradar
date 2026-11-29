@@ -1,7 +1,7 @@
 {
  "schema_version": "0.2.0",
- "release_id": "dcradar-2026-11-29-104105",
- "generated_at": "2026-11-29T10:41:05+08:00",
+ "release_id": "dcradar-2026-11-29-104701",
+ "generated_at": "2026-11-29T10:47:01+08:00",
  "as_of": "2026-11-29",
  "min_app_version": "0.2.0",
  "counts": {
@@ -10,7 +10,8 @@
   "events": 21,
   "milestones": 10,
   "news_articles": 151,
-  "news_events": 151
+  "news_events": 151,
+  "operator_rollups": 18
  },
  "files": {
   "sites.json": {
@@ -39,8 +40,8 @@
   },
   "meta.json": {
    "url": "data/release/meta.json",
-   "bytes": 4823,
-   "sha256": "e81065176b455b153f7d50f4b5a2c640478990161e42060ee780eaf7403db5d7",
+   "bytes": 4850,
+   "sha256": "f5e324e809827ff292129464b6b113ea9ed75067aefe0011fc02db05b90f6301",
    "records": null
   },
   "news.json": {
@@ -54,6 +55,12 @@
    "bytes": 126721,
    "sha256": "91feac2b6e7dfdc6453d8f26b2d0118a61c649315ff0a9a53a85f9c307b7e4b2",
    "records": 177
+  },
+  "operator_rollups.json": {
+   "url": "data/release/operator_rollups.json",
+   "bytes": 20044,
+   "sha256": "6e7949c40aab4382c0d6032ac8fe1c6e404adad7d926e5609a431e94a5626040",
+   "records": 18
   }
  },
  "note": "本地发布包；云端发布时同一协议走HTTPS + manifest校验。"
