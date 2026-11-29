@@ -161,9 +161,9 @@
 <div class="note-card truth"><span class="mini-badge">Release</span><p id="relInfo"></p></div>
 <div class="note-card truth"><b>边界</b><p>Web原型，非鸿蒙HAP。全球坐标为城市级近似；MW口径逐条标注、不提供合计。</p></div>
 </aside></main>
-<script src="dcradar-sync.js?v=dcradar-2026-11-29-105647"></script>
-<script src="dcradar-release.js?v=dcradar-2026-11-29-105647"></script>
-<script src="dcradar-portfolio.js?v=dcradar-2026-11-29-105647"></script></script>
+<script src="dcradar-sync.js?v=dcradar-2026-11-29-105946"></script>
+<script src="dcradar-release.js?v=dcradar-2026-11-29-105946"></script>
+<script src="dcradar-portfolio.js?v=dcradar-2026-11-29-105946"></script></script>
 <script>
 const R = window.DCR_RELEASE || {sites:[],meta:{},capacities:{},events:[],milestones:[],news:{articles:[],events:[]}};
 const NEWS = R.news || {articles:[],events:[]};
@@ -478,6 +478,24 @@ async function doSync(){
 (async function boot(){
   try{ if(SYNC) await SYNC.hydrate(); }catch(e){}
   renderHome();
+  try{
+    document.title='DC Radar · 正式库版 ('+((META.counts&&META.counts.sites)||0).toLocaleString()+' 站点)';
+  }catch(e){}
+  // Pages 的 HTML 缓存 600s：比对远端 manifest，发现新版本就带时间戳重载，避免看到旧数据
+  try{
+    const base=((META.public_origin)||'').replace(/\/+$/,'');
+    if(base){
+      const r=await fetch(base+'/manifest.json?_r='+Date.now(),{cache:'no-store'});
+      if(r.ok){
+        const m=await r.json();
+        const cur=(META.release_id||'');
+        if(m.release_id&&cur&&m.release_id!==cur){
+          location.replace(location.pathname+'?_r='+Date.now());
+          return;
+        }
+      }
+    }
+  }catch(e){}
   try{ state.wlRows = (window.DCR_WATCHLIST||[]); }catch(e){ state.wlRows=[]; }
   await renderSync();
 })();

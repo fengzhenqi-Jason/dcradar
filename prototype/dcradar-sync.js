@@ -129,7 +129,7 @@ window.DCRSync = (function () {
     const active = ls.get('activeRelease', null);
     if (!active) return false;
     try {
-      const names = ['sites.json', 'capacities.json', 'events.json', 'milestones.json', 'meta.json', 'news.json', 'map_paths.json'];
+      const names = ['sites.json', 'capacities.json', 'events.json', 'milestones.json', 'meta.json', 'news.json', 'map_paths.json', 'operator_rollups.json'];
       const shards = {};
       for (const fn of names) { const v = await idbGet(STORE, fn); if (v !== undefined) shards[fn] = v; }
       if (!shards['meta.json']) return false;
@@ -139,7 +139,8 @@ window.DCRSync = (function () {
         events: shards['events.json'] || [],
         milestones: shards['milestones.json'] || [],
         meta: shards['meta.json'],
-        news: shards['news.json'] || { articles: [], events: [] }
+        news: shards['news.json'] || { articles: [], events: [] },
+        operator_rollups: shards['operator_rollups.json'] || window.DCR_RELEASE.operator_rollups || []
       });
       if (shards['map_paths.json']) window.DCR_PATHS = shards['map_paths.json'];
       window.DCR_RELEASE.activeRelease = active;
