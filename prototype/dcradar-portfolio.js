@@ -9,6 +9,11 @@
   const CAPS = (window.DCR_RELEASE && window.DCR_RELEASE.capacities) || {};
   const EVENTS = (window.DCR_RELEASE && window.DCR_RELEASE.events) || [];
   const MILES = (window.DCR_RELEASE && window.DCR_RELEASE.milestones) || [];
+  const ROLLUPS = (window.DCR_RELEASE && window.DCR_RELEASE.operator_rollups) || [];
+  const rollupOf = function (op) {
+    for (const r of ROLLUPS) { if (r.customer === op) return r; }
+    return null;
+  };
 
   const STAGE = {
     operating: { zh: '已交付', color: '#0c9b72' },
@@ -107,8 +112,11 @@
       single: rows.filter(r => r.site.vstatus === 'single_source')
     };
     const totalMW = stageAgg.reduce((a, x) => a + x.liveMW + x.plannedMW, 0);
+    const src = rollupOf(operator);
     return {
-      operator: operator, rows: rows, stageAgg: stageAgg, marketRows: marketRows, largest: largest,
+      operator: operator, rows: rows, stageAgg: stageAgg, sourceRollup: src,
+      mySites: rows.length, myLive: stageAgg[0].liveMW,
+      myPipeline: stageAgg[1].primary + stageAgg[2].primary + stageAgg[3].primary, marketRows: marketRows, largest: largest,
       changes: changes, news: news, gaps: gaps, sites: sites.length,
       countries: new Set(sites.map(s => s.country).filter(Boolean)).size,
       disclosed: rows.filter(r => r.disclosed).length,
@@ -144,6 +152,23 @@
     // 覆盖提示
     h += '<div class="notice"><i>ⓘ</i><span><b>口径：</b>已交付=operating站点的当前投运IT容量；在建/规划=该阶段站点已披露的IT容量。' +
       '不同scope（园区总量/分期/电网申请）不互相相加，未披露容量单独计数，不计为0。</span></div>';
+    // 来源方汇总 vs 我的汇总（交叉校验）
+    if (p.sourceRollup) {
+      const sr = p.sourceRollup;
+      const dSites = p.mySites - (sr.sites_total || 0);
+      const dLive = (p.myLive - (sr.live_mw || 0));
+      const dPipe = (p.myPipeline - (sr.pipeline_mw || 0));
+      h += '<div class="section-head"><h2>来源方汇总与交叉校验</h2><small>对方口径 vs 本APP口径</small></div>';
+      h += '<div class="tbl"><div class="tr th"><span>指标</span><span>来源方(' + esc(sr.source) + ')</span><span>本APP</span><span>差异</span></div>' +
+        '<div class="tr"><span>站点数</span><span>' + (sr.sites_total || 0) + '</span><span>' + p.mySites + '</span><span class="' + (dSites === 0 ? 'ok-diff' : 'warn-diff') + '">' + (dSites > 0 ? '+' : '') + dSites + '</span></div>' +
+        '<div class="tr"><span>Live MW(已投运)</span><span>' + (sr.live_mw || 0) + '</span><span>' + p.myLive + '</span><span class="' + (Math.abs(dLive) < 0.5 ? 'ok-diff' : 'warn-diff') + '">' + (dLive > 0 ? '+' : '') + dLive.toFixed(1) + '</span></div>' +
+        '<div class="tr"><span>Pipeline MW(在建+签约+规划)</span><span>' + (sr.pipeline_mw || 0) + '</span><span>' + p.myPipeline + '</span><span class="' + (Math.abs(dPipe) < 0.5 ? 'ok-diff' : 'warn-diff') + '">' + (dPipe > 0 ? '+' : '') + dPipe.toFixed(1) + '</span></div></div>';
+      if (sr.markets && sr.markets.length) {
+        h += '<div class="tbl"><div class="tr th"><span>来源方市场</span><span>站点</span><span>Live</span><span>Pipeline</span></div>' +
+          sr.markets.map(m => '<div class="tr"><span>' + esc(m.market) + '</span><span>' + m.sites + '</span><span>' + (m.live_mw || 0) + '</span><span>' + (m.pipeline_mw || 0) + '</span></div>').join('') + '</div>';
+      }
+      h += '<div class="gap-list">差异说明：对方按"站点阶段"口径逐站累计并含其自有调研；本APP按"容量观测"口径（投运/在建/已签约/规划/设计上限分列）计算。差异为口径差，需人工复核，不做静默取舍。</div>';
+    }
     // 按市场
     h += '<div class="section-head"><h2>按市场</h2><small>市场 | 站点数 | 已交付MW | 在建+规划MW | 披露覆盖</small></div>';
     h += '<div class="tbl"><div class="tr th"><span>市场</span><span>站点</span><span>已投运</span><span>已披露规划</span><span>披露</span></div>' +
