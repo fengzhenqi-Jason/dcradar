@@ -1,11 +1,11 @@
 {
- "release_id": "dcradar-2026-11-29-084045",
+ "release_id": "dcradar-2026-11-29-091046",
  "public_origin": "https://fengzhenqi-jason.github.io/dcradar/dcradar",
- "generated_at": "2026-11-29T08:40:45+08:00",
+ "generated_at": "2026-11-29T09:10:46+08:00",
  "as_of": "2026-11-29",
  "counts": {
-  "sites": 6153,
-  "capacities": 82,
+  "sites": 6211,
+  "capacities": 140,
   "events": 21,
   "milestones": 10,
   "news_articles": 151,
@@ -13,18 +13,19 @@
  },
  "coverage": {
   "with_coordinates": 5522,
-  "with_it_load_mw": 78,
-  "coordinate_pct": 89.7,
-  "capacity_pct": 1.27
+  "with_it_load_mw": 104,
+  "coordinate_pct": 88.9,
+  "capacity_pct": 1.67
  },
  "status_distribution": {
   "unknown": 6073,
-  "operating": 53,
-  "under_construction": 8,
-  "planned": 19
+  "operating": 79,
+  "under_construction": 19,
+  "planned": 36,
+  "contracted": 4
  },
  "tier_distribution": {
-  "L2": 6148,
+  "L2": 6206,
   "L1": 5
  },
  "source_distribution": {
@@ -53,7 +54,25 @@
   "SRC-L2-DCDTAG-STT_GDC": 8,
   "SRC-L2-DCDTAG-KEPPEL_DATA_CENTRES": 2,
   "SRC-L2-DCDTAG-PURE_DATA_CENTRES": 2,
-  "SRC-L2-DCDTAG-ALIBABA_CLOUD": 1
+  "SRC-L2-DCDTAG-ALIBABA_CLOUD": 1,
+  "SRC-L2-GDCW-SOFTBANK": 1,
+  "SRC-L2-GDCW-DAMAC_DIGITAL": 1,
+  "SRC-L2-GDCW-DAYONE": 5,
+  "SRC-L2-GDCW-CHINA_MOBILE": 1,
+  "SRC-L2-GDCW-BRIDGE_DATA_CENTRES": 1,
+  "SRC-L2-GDCW-ST_TELEMEDIA_GLOBAL_DATA_CENTRES": 5,
+  "SRC-L2-GDCW-BDX": 5,
+  "SRC-L2-GDCW-MICROSOFT": 2,
+  "SRC-L2-GDCW-AMAZON_WEB_SERVICES": 1,
+  "SRC-L2-GDCW-CYRUSONE": 5,
+  "SRC-L2-GDCW-PURE_DC": 5,
+  "SRC-L2-GDCW-EQUINIX": 2,
+  "SRC-L2-GDCW-PRINCETON_DIGITAL_GROUP": 5,
+  "SRC-L2-GDCW-AIRTRUNK": 2,
+  "SRC-L2-GDCW-NTT_GLOBAL_DATA_CENTERS": 5,
+  "SRC-L2-GDCW-TELEHOUSE": 2,
+  "SRC-L2-GDCW-DIGITAL_EDGE": 5,
+  "SRC-L2-GDCW-EMPYRION_DIGITAL": 5
  },
  "top_countries": [
   [
@@ -130,7 +149,7 @@
   ],
   [
    "United States",
-   60
+   65
   ],
   [
    "AT",

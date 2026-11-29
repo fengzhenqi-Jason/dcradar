@@ -13,6 +13,7 @@
   const STAGE = {
     operating: { zh: '已交付', color: '#0c9b72' },
     under_construction: { zh: '在建', color: '#e88b18' },
+    contracted: { zh: '已签约', color: '#1f86c9' },
     planned: { zh: '规划/已宣布', color: '#7652c8' },
     on_hold: { zh: '暂停', color: '#8a93a0' },
     cancelled: { zh: '已取消', color: '#b04747' },
@@ -23,6 +24,8 @@
   const Q_LIVE = ['initial_operating', 'current'];                 // 已确认投运
   const Q_PLANNED = ['planned_total', 'up_to', 'exceeding'];       // 该站规划/远期容量
   const Q_DESIGN = ['maximum'];                                   // 设计上限（口径不同于实际投运）
+  const Q_UC = ['construction', 'under_construction', 'in_construction'];  // 在建容量
+  const Q_CONTRACT = ['contracted', 'reserved'];                     // 已签约/预留容量
   const Q_PHASE = ['initial_phase', 'planned', 'initial'];         // 分期/单栋
   const SITE_SCOPES = ['full_build', 'campus_full_build', 'planned_total', 'design_capacity', 'site_current'];
 
@@ -31,7 +34,7 @@
 
   function siteObservations(site) {
     const raw = (CAPS[site.id] || []).slice();
-    const out = { live: null, planned: null, design: null, phases: [], excluded: [] };
+    const out = { live: null, planned: null, design: null, uc: null, contract: null, phases: [], excluded: [] };
     for (const o of raw) {
       const v = num(o.v);
       if (v === null) { out.excluded.push(Object.assign({}, o, { why: '无数值' })); continue; }
@@ -40,6 +43,8 @@
       if (Q_PLANNED.indexOf(o.q) >= 0 && SITE_SCOPES.indexOf(o.sc) >= 0) {
         if (!out.planned || o.best) out.planned = o; continue;
       }
+      if (Q_UC.indexOf(o.q) >= 0) { if (!out.uc) out.uc = o; continue; }
+      if (Q_CONTRACT.indexOf(o.q) >= 0) { if (!out.contract) out.contract = o; continue; }
       if (Q_DESIGN.indexOf(o.q) >= 0) { if (!out.design) out.design = o; continue; }
       if (Q_PHASE.indexOf(o.q) >= 0) { out.phases.push(o); continue; }
       out.excluded.push(Object.assign({}, o, { why: '口径不归入站点合计' }));
@@ -55,22 +60,27 @@
       const live = obs.live ? num(obs.live.v) : null;
       const planned = obs.planned ? num(obs.planned.v) : null;
       const design = obs.design ? num(obs.design.v) : null;
+      const uc = obs.uc ? num(obs.uc.v) : null;
+      const contract = obs.contract ? num(obs.contract.v) : null;
       const phaseMW = obs.phases.reduce((a, o) => a + (num(o.v) || 0), 0);
       return {
-        site: s, stage: stage, live: live, planned: planned, design: design, phaseMW: phaseMW,
+        site: s, stage: stage, live: live, planned: planned, design: design, uc: uc, contract: contract, phaseMW: phaseMW,
         phases: obs.phases, excluded: obs.excluded,
-        disclosed: live !== null || planned !== null || design !== null || phaseMW > 0
+        disclosed: live !== null || planned !== null || design !== null || uc !== null || contract !== null || phaseMW > 0
       };
     });
-    const stageAgg = ['operating', 'under_construction', 'planned', 'unknown'].map(k => {
+    const stageAgg = ['operating', 'under_construction', 'contracted', 'planned', 'unknown'].map(k => {
       const rs = rows.filter(r => r.stage === k);
       const liveSum = rs.reduce((a, r) => a + (r.live || 0), 0);
       const planSum = rs.reduce((a, r) => a + (r.planned || 0), 0);
       const designSum = rs.reduce((a, r) => a + (r.design || 0), 0);
+      const ucSum = rs.reduce((a, r) => a + (r.uc || 0), 0);
+      const contractSum = rs.reduce((a, r) => a + (r.contract || 0), 0);
       const disclosedN = rs.filter(r => r.disclosed).length;
-      const primary = (k === 'operating') ? liveSum : (k === 'planned' ? planSum : 0);
+      const primary = (k === 'operating') ? liveSum : (k === 'under_construction') ? ucSum : (k === 'contracted') ? contractSum : (k === 'planned' ? planSum : 0);
       return { stage: k, zh: STAGE[k].zh, color: STAGE[k].color, sites: rs.length,
                sitesWithMW: disclosedN, liveMW: liveSum, plannedMW: planSum, designMW: designSum,
+               ucMW: ucSum, contractMW: contractSum,
                primary: primary, primaryLabel: (k === 'operating' ? '已确认投运' : (k === 'planned' ? '已披露规划' : (k === 'unknown' ? '状态待核实' : '在建'))),
                secondary: designSum > 0 ? ('另有设计上限 ' + designSum + ' MW') : '' };
     });
@@ -152,6 +162,8 @@
         if (r.live !== null) bits.push('投运 ' + r.live);
         if (r.planned !== null) bits.push('规划 ' + r.planned);
         if (r.design !== null) bits.push('设计上限 ' + r.design);
+        if (r.uc !== null) bits.push('在建 ' + r.uc);
+        if (r.contract !== null) bits.push('已签约 ' + r.contract);
         if (r.phaseMW) bits.push('分期合计 ' + r.phaseMW);
         const cap = bits.length ? bits.join(' / ') + ' MW' : '未披露';
         const capCls = r.live !== null ? 'cap-live' : (r.planned !== null ? 'cap-plan' : 'cap-none');
@@ -165,7 +177,7 @@
       h += '<div class="section-head"><h2>容量口径明细</h2><small>投运 / 规划 / 设计上限 / 分期 互不相加</small></div>';
       h += '<div class="tbl"><div class="tr th"><span>站点</span><span>口径拆分</span><span>阶段</span><span>时点</span><span>来源</span></div>' +
         withObs.map(r => '<div class="tr" data-site="' + esc(r.site.id) + '"><span>' + esc(r.site.name) + '</span><span>' +
-          esc([r.live !== null ? '投运' + r.live : '', r.planned !== null ? '规划' + r.planned : '', r.design !== null ? '设计上限' + r.design : '', r.phaseMW ? '分期' + r.phaseMW : ''].filter(Boolean).join(' / ')) +
+          esc([r.live !== null ? '投运' + r.live : '', r.uc !== null ? '在建' + r.uc : '', r.contract !== null ? '已签约' + r.contract : '', r.planned !== null ? '规划' + r.planned : '', r.design !== null ? '设计上限' + r.design : '', r.phaseMW ? '分期' + r.phaseMW : ''].filter(Boolean).join(' / ')) +
           ' MW</span><span>' + STAGE[r.stage].zh + '</span><span>' + esc(r.site.asof || r.site.last || '') + '</span><span>' + esc(r.site.vstatus || '') + '</span></div>').join('') + '</div>';
     }
     // 最大站点
