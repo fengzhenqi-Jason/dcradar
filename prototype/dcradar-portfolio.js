@@ -10,6 +10,9 @@
   const EVENTS = (window.DCR_RELEASE && window.DCR_RELEASE.events) || [];
   const MILES = (window.DCR_RELEASE && window.DCR_RELEASE.milestones) || [];
   const ROLLUPS = (window.DCR_RELEASE && window.DCR_RELEASE.operator_rollups) || [];
+  // 品牌 -> 客户 归并（Equinix, Inc. / Equinix 视为同一客户）
+  const OPIDX = (window.DCR_RELEASE && window.DCR_RELEASE.operator_index) || { brand_to_canonical: {}, customers: [] };
+  const canonOf = function (op) { return (OPIDX.brand_to_canonical && OPIDX.brand_to_canonical[op]) || op; };
   const rollupOf = function (op) {
     for (const r of ROLLUPS) { if (r.customer === op) return r; }
     return null;
@@ -72,7 +75,7 @@
   }
 
   function buildPortfolio(operator) {
-    const sites = SITES.filter(s => s.op === operator);
+    const sites = SITES.filter(s => canonOf(s.op) === operator);
     const rows = sites.map(s => {
       const obs = siteObservations(s);
       const stage = STAGE[s.status] ? s.status : 'unknown';
@@ -259,7 +262,7 @@
 
   function operators() {
     const set = {};
-    SITES.forEach(s => { if (s.op) set[s.op] = (set[s.op] || 0) + 1; });
+    SITES.forEach(s => { const k = canonOf(s.op); if (k) set[k] = (set[k] || 0) + 1; });
     const wl = ((window.DCR_RELEASE && window.DCR_RELEASE.meta && window.DCR_RELEASE.meta.watchlist_customers) || []);
     const arr = Object.keys(set).map(k => ({ k: k, n: set[k], w: wl.indexOf(k) >= 0 }));
     arr.sort((a, b) => (a.k === 'DAMAC Digital' ? -1 : b.k === 'DAMAC Digital' ? 1 : (b.w - a.w) || (b.n - a.n)));

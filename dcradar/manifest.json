@@ -1,7 +1,7 @@
 {
  "schema_version": "0.2.0",
- "release_id": "dcradar-2026-11-29-131103",
- "generated_at": "2026-11-29T13:11:03+08:00",
+ "release_id": "dcradar-2026-11-29-133725",
+ "generated_at": "2026-11-29T13:37:25+08:00",
  "as_of": "2026-11-29",
  "min_app_version": "0.2.0",
  "counts": {
@@ -40,8 +40,8 @@
   },
   "meta.json": {
    "url": "data/release/meta.json",
-   "bytes": 4977,
-   "sha256": "c3c6828b83f2317bc64a83b68dd684008ab8f2ec7f307c6665e7bc531c5fbc32",
+   "bytes": 5027,
+   "sha256": "6cdd78ba2a3ebff3092e428d5bbc911e91eb0e6b46fb09e22cfa7f6d285856fc",
    "records": null
   },
   "news.json": {
@@ -61,6 +61,12 @@
    "bytes": 20044,
    "sha256": "6e7949c40aab4382c0d6032ac8fe1c6e404adad7d926e5609a431e94a5626040",
    "records": 18
+  },
+  "operator_index.json": {
+   "url": "data/release/operator_index.json",
+   "bytes": 8235,
+   "sha256": "a2f7b12653aa640316b0ad68d529c551d664186a79dc9a7f880dff8718952ece",
+   "records": 6
   }
  },
  "note": "本地发布包；云端发布时同一协议走HTTPS + manifest校验。"
