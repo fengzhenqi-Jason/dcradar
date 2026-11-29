@@ -1,10 +1,10 @@
 {
- "release_id": "dcradar-2026-11-29-104701",
+ "release_id": "dcradar-2026-11-29-105413",
  "public_origin": "https://fengzhenqi-jason.github.io/dcradar/dcradar",
- "generated_at": "2026-11-29T10:47:01+08:00",
+ "generated_at": "2026-11-29T10:54:13+08:00",
  "as_of": "2026-11-29",
  "counts": {
-  "sites": 6211,
+  "sites": 6201,
   "capacities": 140,
   "events": 21,
   "milestones": 10,
@@ -13,24 +13,24 @@
   "operator_rollups": 18
  },
  "coverage": {
-  "with_coordinates": 5522,
-  "with_it_load_mw": 104,
-  "coordinate_pct": 88.9,
-  "capacity_pct": 1.67
+  "with_coordinates": 5521,
+  "with_it_load_mw": 95,
+  "coordinate_pct": 89.0,
+  "capacity_pct": 1.53
  },
  "status_distribution": {
-  "unknown": 6073,
-  "operating": 79,
-  "under_construction": 19,
-  "planned": 36,
+  "unknown": 6071,
+  "operating": 76,
+  "under_construction": 18,
+  "planned": 32,
   "contracted": 4
  },
  "tier_distribution": {
-  "L2": 6206,
+  "L2": 6196,
   "L1": 5
  },
  "source_distribution": {
-  "SRC-L2-PEERINGDB": 5910,
+  "SRC-L2-PEERINGDB": 5909,
   "SRC-L2-ATLAS": 200,
   "S001": 2,
   "S005": 1,
@@ -49,15 +49,14 @@
   "S018": 1,
   "S021": 1,
   "SRC-L2-DCDTAG-DAYONE": 3,
-  "SRC-L2-DCDTAG-CHINDATA": 2,
-  "SRC-L2-DCDTAG-EMPYRION_DIGITAL": 4,
-  "SRC-L2-DCDTAG-PRINCETON_DIGITAL_GROUP": 4,
-  "SRC-L2-DCDTAG-STT_GDC": 8,
-  "SRC-L2-DCDTAG-KEPPEL_DATA_CENTRES": 2,
+  "SRC-L2-DCDTAG-STT_GDC": 6,
   "SRC-L2-DCDTAG-PURE_DATA_CENTRES": 2,
+  "SRC-L2-DCDTAG-CHINDATA": 1,
   "SRC-L2-DCDTAG-ALIBABA_CLOUD": 1,
+  "SRC-L2-DCDTAG-EMPYRION_DIGITAL": 2,
+  "SRC-L2-DCDTAG-PRINCETON_DIGITAL_GROUP": 2,
+  "SRC-L2-DCDTAG-KEPPEL_DATA_CENTRES": 1,
   "SRC-L2-GDCW-SOFTBANK": 1,
-  "SRC-L2-GDCW-DAMAC_DIGITAL": 1,
   "SRC-L2-GDCW-DAYONE": 5,
   "SRC-L2-GDCW-CHINA_MOBILE": 1,
   "SRC-L2-GDCW-BRIDGE_DATA_CENTRES": 1,
@@ -90,7 +89,7 @@
   ],
   [
    "GB",
-   248
+   247
   ],
   [
    "IN",
@@ -196,10 +195,12 @@
   "issue_counts": {}
  },
  "watchlist_coverage": {
-  "customers": null,
-  "covered": null,
-  "with_capacity": null,
-  "not_covered": []
+  "customers": 27,
+  "covered": 26,
+  "with_capacity": 19,
+  "not_covered": [
+   "ByteDance / Volcano Engine"
+  ]
  },
  "damac_crosscheck": {
   "our_sites": null,

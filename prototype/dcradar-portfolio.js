@@ -37,20 +37,34 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   function num(v) { const n = parseFloat(v); return isNaN(n) ? null : n; }
 
+  // 观测择优：同口径下按 best 标记 > 来源层级(L1>L2>L3>L4) > 时点新 排序
+  function obsRank(o) {
+    const t = { 'L1': 4, 'L2': 3, 'L3': 2, 'L4': 1 }[o.tier] || 0;
+    return (o.best ? 100 : 0) + t * 10 + (String(o.asof || '').replace(/-/g, '') ? 0 : 0);
+  }
+  function pickBetter(a, b) {
+    if (!a) return b;
+    if (!b) return a;
+    if (b.best !== a.best) return b.best ? b : a;
+    const ta = ({ 'L1': 4, 'L2': 3, 'L3': 2, 'L4': 1 }[a.tier] || 0);
+    const tb = ({ 'L1': 4, 'L2': 3, 'L3': 2, 'L4': 1 }[b.tier] || 0);
+    if (tb !== ta) return tb > ta ? b : a;
+    return String(b.asof || '') > String(a.asof || '') ? b : a;
+  }
   function siteObservations(site) {
-    const raw = (CAPS[site.id] || []).slice();
+    const raw = (CAPS[site.id] || []).slice().sort((x, y) => obsRank(y) - obsRank(x));
     const out = { live: null, planned: null, design: null, uc: null, contract: null, phases: [], excluded: [] };
     for (const o of raw) {
       const v = num(o.v);
       if (v === null) { out.excluded.push(Object.assign({}, o, { why: '无数值' })); continue; }
       if (o.t === 'grid_connection_request') { out.excluded.push(Object.assign({}, o, { why: '电网接入申请，非IT容量' })); continue; }
-      if (Q_LIVE.indexOf(o.q) >= 0) { if (!out.live) out.live = o; continue; }
+      if (Q_LIVE.indexOf(o.q) >= 0) { out.live = pickBetter(out.live, o); continue; }
       if (Q_PLANNED.indexOf(o.q) >= 0 && SITE_SCOPES.indexOf(o.sc) >= 0) {
-        if (!out.planned || o.best) out.planned = o; continue;
+        out.planned = pickBetter(out.planned, o); continue;
       }
-      if (Q_UC.indexOf(o.q) >= 0) { if (!out.uc) out.uc = o; continue; }
-      if (Q_CONTRACT.indexOf(o.q) >= 0) { if (!out.contract) out.contract = o; continue; }
-      if (Q_DESIGN.indexOf(o.q) >= 0) { if (!out.design) out.design = o; continue; }
+      if (Q_UC.indexOf(o.q) >= 0) { out.uc = pickBetter(out.uc, o); continue; }
+      if (Q_CONTRACT.indexOf(o.q) >= 0) { out.contract = pickBetter(out.contract, o); continue; }
+      if (Q_DESIGN.indexOf(o.q) >= 0) { out.design = pickBetter(out.design, o); continue; }
       if (Q_PHASE.indexOf(o.q) >= 0) { out.phases.push(o); continue; }
       out.excluded.push(Object.assign({}, o, { why: '口径不归入站点合计' }));
     }
