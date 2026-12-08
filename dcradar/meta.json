@@ -1,15 +1,15 @@
 {
- "release_id": "dcradar-2026-12-09-011053",
+ "release_id": "dcradar-2026-12-09-014029",
  "public_origin": "https://fengzhenqi-jason.github.io/dcradar/dcradar",
- "generated_at": "2026-12-09T01:10:53+08:00",
+ "generated_at": "2026-12-09T01:40:29+08:00",
  "as_of": "2026-12-09",
  "counts": {
   "sites": 6201,
   "capacities": 140,
   "events": 21,
   "milestones": 10,
-  "news_articles": 193,
-  "news_events": 193,
+  "news_articles": 194,
+  "news_events": 194,
   "operator_rollups": 18
  },
  "coverage": {
