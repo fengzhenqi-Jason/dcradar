@@ -1,7 +1,7 @@
 {
  "schema_version": "0.2.0",
- "release_id": "dcradar-2026-12-10-081047",
- "generated_at": "2026-12-10T08:10:47+08:00",
+ "release_id": "dcradar-2026-12-10-084038",
+ "generated_at": "2026-12-10T08:40:38+08:00",
  "as_of": "2026-12-10",
  "min_app_version": "0.2.0",
  "counts": {
@@ -17,13 +17,13 @@
   "sites.json": {
    "url": "data/release/sites.json",
    "bytes": 3310981,
-   "sha256": "d115165ff12cf31ac5ee79509306e627748353570059721779666856e2ff7f73",
+   "sha256": "24fa5f474b5e48302bc9459df8d856e300e3739f1f5f2ce1708de58b8d82418e",
    "records": 6201
   },
   "capacities.json": {
    "url": "data/release/capacities.json",
    "bytes": 38841,
-   "sha256": "383ab0c5b530795e50aad2ae106a9d8b5aa659941dd71f246141f272b06a57c6",
+   "sha256": "0654ff06dd074a0bb097d7f7f5a1e1126270f4b2d66d71fa29efbb14fb099675",
    "records": 133
   },
   "events.json": {
@@ -40,8 +40,8 @@
   },
   "meta.json": {
    "url": "data/release/meta.json",
-   "bytes": 4814,
-   "sha256": "eacb1acb75d6d5a16619a2f52c73d92c39b530e511eed901ac4fd1a0cc5873ca",
+   "bytes": 4895,
+   "sha256": "2a94d9486f020888aef9a6c58e51f785121a4b061644718d6891edb803381c38",
    "records": null
   },
   "news.json": {
