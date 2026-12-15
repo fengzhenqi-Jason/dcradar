@@ -1,11 +1,11 @@
 {
- "release_id": "dcradar-2026-12-15-084028",
+ "release_id": "dcradar-2026-12-15-084039",
  "public_origin": "https://fengzhenqi-jason.github.io/dcradar/dcradar",
- "generated_at": "2026-12-15T08:40:28+08:00",
+ "generated_at": "2026-12-15T08:40:39+08:00",
  "as_of": "2026-12-15",
  "counts": {
-  "sites": 6215,
-  "capacities": 154,
+  "sites": 6218,
+  "capacities": 157,
   "events": 21,
   "milestones": 10,
   "news_articles": 245,
@@ -14,19 +14,19 @@
  },
  "coverage": {
   "with_coordinates": 5521,
-  "with_it_load_mw": 95,
+  "with_it_load_mw": 96,
   "coordinate_pct": 88.8,
-  "capacity_pct": 1.53
+  "capacity_pct": 1.54
  },
  "status_distribution": {
   "unknown": 6071,
-  "operating": 76,
+  "operating": 77,
   "under_construction": 19,
-  "planned": 45,
+  "planned": 47,
   "contracted": 4
  },
  "tier_distribution": {
-  "L2": 6210,
+  "L2": 6213,
   "L1": 5
  },
  "source_distribution": {
@@ -61,15 +61,15 @@
   "SRC-L2-GDCW-CHINA_MOBILE": 1,
   "SRC-L2-GDCW-BRIDGE_DATA_CENTRES": 1,
   "SRC-L2-GDCW-ST_TELEMEDIA_GLOBAL_DATA_CENTRES": 6,
-  "SRC-L2-GDCW-BDX": 5,
+  "SRC-L2-GDCW-BDX": 6,
   "SRC-L2-GDCW-MICROSOFT": 3,
   "SRC-L2-GDCW-AMAZON_WEB_SERVICES": 1,
   "SRC-L2-GDCW-CYRUSONE": 5,
   "SRC-L2-GDCW-PURE_DC": 5,
   "SRC-L2-GDCW-EQUINIX": 2,
   "SRC-L2-GDCW-PRINCETON_DIGITAL_GROUP": 7,
-  "SRC-L2-GDCW-AIRTRUNK": 4,
-  "SRC-L2-GDCW-NTT_GLOBAL_DATA_CENTERS": 7,
+  "SRC-L2-GDCW-AIRTRUNK": 5,
+  "SRC-L2-GDCW-NTT_GLOBAL_DATA_CENTERS": 8,
   "SRC-L2-GDCW-TELEHOUSE": 2,
   "SRC-L2-GDCW-DIGITAL_EDGE": 9,
   "SRC-L2-GDCW-EMPYRION_DIGITAL": 6
@@ -195,10 +195,14 @@
   "issue_counts": {}
  },
  "watchlist_coverage": {
-  "customers": null,
-  "covered": null,
-  "with_capacity": null,
-  "not_covered": []
+  "customers": 27,
+  "covered": 24,
+  "with_capacity": 18,
+  "not_covered": [
+   "Tencent Cloud",
+   "ByteDance / Volcano Engine",
+   "Google / Google Cloud"
+  ]
  },
  "damac_crosscheck": {
   "our_sites": null,
