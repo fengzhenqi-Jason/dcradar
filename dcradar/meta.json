@@ -1,11 +1,11 @@
 {
- "release_id": "dcradar-2026-12-16-084029",
+ "release_id": "dcradar-2026-12-16-084041",
  "public_origin": "https://fengzhenqi-jason.github.io/dcradar/dcradar",
- "generated_at": "2026-12-16T08:40:29+08:00",
+ "generated_at": "2026-12-16T08:40:41+08:00",
  "as_of": "2026-12-16",
  "counts": {
-  "sites": 6218,
-  "capacities": 157,
+  "sites": 6219,
+  "capacities": 158,
   "events": 21,
   "milestones": 10,
   "news_articles": 270,
@@ -22,11 +22,11 @@
   "unknown": 6071,
   "operating": 77,
   "under_construction": 19,
-  "planned": 47,
+  "planned": 48,
   "contracted": 4
  },
  "tier_distribution": {
-  "L2": 6213,
+  "L2": 6214,
   "L1": 5
  },
  "source_distribution": {
@@ -69,7 +69,7 @@
   "SRC-L2-GDCW-EQUINIX": 2,
   "SRC-L2-GDCW-PRINCETON_DIGITAL_GROUP": 7,
   "SRC-L2-GDCW-AIRTRUNK": 5,
-  "SRC-L2-GDCW-NTT_GLOBAL_DATA_CENTERS": 8,
+  "SRC-L2-GDCW-NTT_GLOBAL_DATA_CENTERS": 9,
   "SRC-L2-GDCW-TELEHOUSE": 2,
   "SRC-L2-GDCW-DIGITAL_EDGE": 9,
   "SRC-L2-GDCW-EMPYRION_DIGITAL": 6
@@ -195,10 +195,14 @@
   "issue_counts": {}
  },
  "watchlist_coverage": {
-  "customers": null,
-  "covered": null,
-  "with_capacity": null,
-  "not_covered": []
+  "customers": 27,
+  "covered": 24,
+  "with_capacity": 18,
+  "not_covered": [
+   "Tencent Cloud",
+   "ByteDance / Volcano Engine",
+   "Google / Google Cloud"
+  ]
  },
  "damac_crosscheck": {
   "our_sites": null,
