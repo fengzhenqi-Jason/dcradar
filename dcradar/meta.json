@@ -1,8 +1,8 @@
 {
- "release_id": "dcradar-2026-12-24-234043",
+ "release_id": "dcradar-2026-12-25-004104",
  "public_origin": "https://fengzhenqi-jason.github.io/dcradar/dcradar",
- "generated_at": "2026-12-24T23:40:43+08:00",
- "as_of": "2026-12-24",
+ "generated_at": "2026-12-25T00:41:04+08:00",
+ "as_of": "2026-12-25",
  "counts": {
   "sites": 6219,
   "capacities": 158,
@@ -195,14 +195,10 @@
   "issue_counts": {}
  },
  "watchlist_coverage": {
-  "customers": 27,
-  "covered": 24,
-  "with_capacity": 18,
-  "not_covered": [
-   "Tencent Cloud",
-   "ByteDance / Volcano Engine",
-   "Google / Google Cloud"
-  ]
+  "customers": null,
+  "covered": null,
+  "with_capacity": null,
+  "not_covered": []
  },
  "damac_crosscheck": {
   "our_sites": null,
