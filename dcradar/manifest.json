@@ -1,7 +1,7 @@
 {
  "schema_version": "0.2.0",
- "release_id": "dcradar-2026-12-31-084204",
- "generated_at": "2026-12-31T08:42:04+08:00",
+ "release_id": "dcradar-2026-12-31-091138",
+ "generated_at": "2026-12-31T09:11:38+08:00",
  "as_of": "2026-12-31",
  "min_app_version": "0.2.0",
  "counts": {
@@ -41,13 +41,13 @@
   "meta.json": {
    "url": "data/release/meta.json",
    "bytes": 4895,
-   "sha256": "4bd3e34d8a5ba75cea253b6ce3ed7efa8c94eba1b173f72398c7dbc24e88bb99",
+   "sha256": "08a409f540de03fb407630f80bcc91a5af9e581a39c65b0c37af4393213905c1",
    "records": null
   },
   "news.json": {
    "url": "data/release/news.json",
    "bytes": 670788,
-   "sha256": "211b7aef66bc45b9d99ca756f48bac3f6cb2b52756f8c2276b3d94aaddf23957",
+   "sha256": "e2a23871f6853a6d065f40674ef8c1cbba44b7b5233d0bfcc6754d1a9d8e3352",
    "records": 2
   },
   "map_paths.json": {
